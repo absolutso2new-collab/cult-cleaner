@@ -1,0 +1,110 @@
+{
+  "name": "cult-cleaner",
+  "version": "2.48.6",
+  "description": "Мощная утилита для оптимизации Windows и анализа дискового пространства",
+  "main": "./out/main/index.js",
+  "author": "Cult Cleaner",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "cross-env UV_THREADPOOL_SIZE=64 electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "cross-env UV_THREADPOOL_SIZE=64 electron-vite preview",
+    "start": "cross-env UV_THREADPOOL_SIZE=64 electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "dist": "npm run build && electron-builder --win --publish never",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "cross-env": "^10.1.0",
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "lucide-react": "^1.34.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.6"
+  },
+  "build": {
+    "appId": "com.cultcleaner.app",
+    "productName": "Cult Cleaner",
+    "artifactName": "${productName}.${ext}",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**",
+      "resources/**",
+      "!**/PROJECT_*.txt"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "resources/icon.ico",
+      "requestedExecutionLevel": "highestAvailable"
+    },
+    "portable": {
+      "artifactName": "${productName} Portable.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://cc.w3ritt.ru/updates"
+      }
+    ],
+    "nsis": {
+      "artifactName": "Cult-Cleaner-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cult Cleaner",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico",
+      "installerSidebar": "resources/installerSidebar.bmp",
+      "uninstallerSidebar": "resources/uninstallerSidebar.bmp",
+      "installerHeader": "resources/installerHeader.bmp",
+      "include": "resources/installer.nsh",
+      "uninstallDisplayName": "Cult Cleaner",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "language": "1049",
+      "displayLanguageSelector": false,
+      "menuCategory": false,
+      "differentialPackage": false,
+      "warningsAsErrors": false
+    },
+    "compression": "normal",
+    "electronLanguages": [
+      "ru",
+      "en-US"
+    ],
+    "extraFiles": [],
+    "asar": true,
+    "asarUnpack": [],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "fetch-socks": "^1.3.3",
+    "undici": "^8.12.3"
+  }
+}

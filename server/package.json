@@ -1,0 +1,21 @@
+{
+  "name": "cult-cleaner-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Лицензии, обновления и статистика Cult Cleaner (Cloudflare Workers + D1)",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 migrations apply cult-cleaner --local",
+    "db:remote": "wrangler d1 migrations apply cult-cleaner --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261015.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.151.0"
+  }
+}
