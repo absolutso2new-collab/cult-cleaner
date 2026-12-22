@@ -1,0 +1,33 @@
+# Зависимости и результаты сборки
+node_modules
+dist
+out
+*.log
+.DS_Store
+Thumbs.db
+.smoke-temp
+.dev
+.claude
+
+# Секреты и данные: никогда не попадают в историю
+.env
+.env.*
+*.pem
+secrets*.json
+.dev.vars
+
+# Старая админка BoosterX: в файле остались прежние лицензионные ключи
+legacy/boosterx-admin-config.json
+
+# Генерируется скриптом bundle.js / старая копия проекта
+PROJECT_SOURCES.txt
+PROJECT_PASSPORT.txt
+cult-cleaner-patch
+dist-portable/
+
+server/secrets*.json
+node_modules/
+dist/
+server/
+Cult-Cleaner-Dashboard.pptx
+фотки/

@@ -1,0 +1,30 @@
+name = "cult-cleaner-api"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+# Постоянный адрес на своём домене (DNS-запись и сертификат Cloudflare создаёт сам при деплое).
+# Старый адрес *.workers.dev остаётся запасным.
+routes = [
+  { pattern = "cc.w3ritt.ru", custom_domain = true }
+]
+workers_dev = true
+preview_urls = false
+
+# Админка (public/) отдаётся как статика, а /api/* и /updates/* обрабатывает Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# После `npx wrangler d1 create cult-cleaner` вставьте сюда полученный database_id.
+# Для локальной разработки (`npm run dev`) значение не важно.
+[[d1_databases]]
+binding = "DB"
+database_name = "cult-cleaner"
+database_id = "97e6edcb-eca1-4193-ac5c-8c5c78af3d80"
+migrations_dir = "migrations"
+
+# Секреты (не хранятся в репозитории):
+#   ADMIN_PASSWORD, SESSION_SECRET, LICENSE_PRIVATE_KEY, HWID_SALT, ADMIN_API_TOKEN
+# Локально они берутся из .dev.vars, в продакшн заливаются через
+#   npx wrangler secret bulk secrets.prod.json

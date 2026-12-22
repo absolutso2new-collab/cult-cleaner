@@ -1,0 +1,11 @@
+# Git сам приводит переводы строк текстовых файлов к единому виду
+* text=auto
+
+# Двоичные файлы не трогаем
+*.png binary
+*.ico binary
+*.bmp binary
+*.woff binary
+*.woff2 binary
+*.exe binary
+*.dll binary
